@@ -232,6 +232,8 @@ hl.on("hyprland.start", function()
     -- AV1, which this GPU cannot decode, and play nothing. VAAPI keeps hardware h264 and lets
     -- AV1 fall back to software.
     hl.exec_cmd("env QT_FFMPEG_DECODING_HW_DEVICE_TYPES=vaapi quickshell")
+    -- The Alt + Tab window switcher (bindings.lua); its colors follow the theme (ThemeManager.qml)
+    hl.exec_cmd("snappy-switcher --daemon")
 end)
 
 -- Clipboard (matches your config)

@@ -4,12 +4,12 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 
-// The workspace overview (Alt + Tab, modules/overview/WorkspaceOverview.qml): every workspace
-// with windows, and the one you are on, as cards; one is selected, and committing focuses it.
+// The workspace overview (modules/overview/WorkspaceOverview.qml): every workspace with windows,
+// and the one you are on, as cards; one is selected, and committing focuses it. It has no key
+// (Alt + Tab is snappy-switcher); `qs ipc call overview next|prev` opens it.
 //
-// Alt + Tab opens it with the next workspace selected (as Alt + Tab does on other desktops) and
-// moves on while it is open; Alt + Shift + Tab goes back. Letting go of Alt, Enter or a click
-// commits; Esc or a click outside cancels.
+// next opens it with the next workspace selected and moves on while it is open; prev goes back.
+// Letting go of Alt, Enter or a click commits; Esc or a click outside cancels.
 Singleton {
     id: root
 

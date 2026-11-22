@@ -32,7 +32,8 @@ poteto/
 | **One surface** | A 10px frame around the whole screen with rounded inside corners, and the island and the side pills hanging from it, drawn as one shape by a shader (`shell/v1/shaders/surface.frag`): where a pill meets the frame it flows in with a round curve the size of the screen's corners, so the wallpaper showing through reads as one hole with every corner rounded alike, computed so it holds at any size and through every animation, under one shared shadow. Windows keep clear of the frame; it is not drawn over a fullscreen window. `Tokens.frameWidth` sets the width (0 turns it off), `Tokens.radius.screen` the corners, `Tokens.radius.flare` the curves where pills meet it |
 | **Island (idle)** | A notch hanging from the top edge, flowing into the frame in round curves at both sides. The 12-hour clock, plus a red mic icon while the mic is muted and a pulsing dot while recording. Wi-Fi, battery and unread notifications are in the control center (and in bar mode, on the bar) |
 | **Control center** (rest the pointer on the island, or click it to keep it open) | A compact bento grid: clock (click it for the calendar), battery with health, Wi-Fi, Bluetooth, Notifications and Night Light tiles (Night Light opens a warmth slider), and brightness, volume and microphone sliders (click the mic icon or right click to mute). The button beside volume and mic opens the Sound page, which lists every output and input, with unplugged ones greyed out |
-| **Workspace overview** (`mod + Tab`) | The screen dimmed, with a card per workspace that has windows (and the current one), each showing its windows live where they sit on the wallpaper. Tab / Shift+Tab or arrows move, letting go of Alt goes there |
+| **Window switcher** (`mod + Tab`) | [snappy-switcher](https://github.com/OpalAayan/snappy-switcher), started with Hyprland: hold Alt, Tab / Shift+Tab through your windows, most recently used first, let go of Alt to go there. Its colors follow the theme; sizes and fonts are `~/.config/snappy-switcher/config.ini` |
+| **Workspace overview** (`qs ipc call overview next`, unbound) | The screen dimmed, with a card per workspace that has windows (and the current one), each showing its windows live where they sit on the wallpaper. Tab / Shift+Tab or arrows move, Enter goes there |
 | **Performance monitor** (`Super + M`) | Its own island view, like the control center: CPU with a one-minute graph, every thread's load and each core's temperature; memory and swap; the NVIDIA GPU (usage, VRAM, temperature, power; left asleep when it is, rather than woken to ask) and the Intel GPU's clock; disk space, SSD temperature and read/write speed; network speed; load, fan and battery draw; the busiest processes, with End (asked twice) for your own, never for the session's own (Hyprland, the shell, audio). It samples only while open (`scripts/sysstats`) |
 | **Audio devices** | The button beside the volume and mic sliders opens the Sound page: every output and input as a row with an icon, the one in use checked, unplugged ones greyed out |
 | **Wi-Fi page** | Scan, connect (with password), disconnect, forget |
@@ -70,7 +71,7 @@ poteto/
 | Keys | Action |
 |---|---|
 | `mod + Space` | App launcher / calculator |
-| `mod + Tab` | Workspace overview: hold Alt, Tab / Shift+Tab through live previews of every workspace with windows, let go of Alt (or Enter, or click) to go there, Esc to stay |
+| `mod + Tab` / `mod + Shift + Tab` | Window switcher (snappy-switcher): hold Alt, Tab through your windows, let go of Alt to go there |
 | `mod + W` | Wallpaper switcher |
 | `mod + T` | Theme switcher |
 | `mod + Shift + T` | Login screen (SDDM) theme switcher |
@@ -128,6 +129,9 @@ sudo pacman -S quickshell hyprland hyprlock awww kitty neovim \
   breeze-icons ttf-jetbrains-mono-nerd noto-fonts-emoji inter-font matugen
 ```
 
+- **snappy-switcher** (AUR) is the Alt + Tab window switcher; Hyprland starts its daemon. Set
+  `name = poteto.ini` under `[theme]` in `~/.config/snappy-switcher/config.ini` (and remove its
+  color lines) so it follows the theme.
 - **Quickshell 0.3+** is required: the code uses `import qs.*` modules and the built-in Bluetooth,
   PipeWire and UPower services.
 - **Hyprland with the Lua config** (`hyprland.lua` / `bindings.lua`). Workspace clicks send Lua
@@ -323,6 +327,10 @@ Switching a theme (`mod + T`, or `qs ipc call theme apply <id>`):
    highlight cache once more headlessly, so Neovims started later get the new theme too
 4. replaces `workbench.colorTheme` in VS Code's `settings.json`
 5. sets the theme wallpaper with awww, and points the lock screen at it (`hyprlock-wallpaper.conf`)
+6. writes snappy-switcher's colors from `colors.json` (`shell/v1/scripts/snappy-theme`) to
+   `~/.cache/quickshell/theme/snappy.ini`, links it as `~/.config/snappy-switcher/themes/poteto.ini`
+   and reloads the daemon. Themes need no file of their own for it; `config.ini` loads it with
+   `name = poteto.ini` under `[theme]`, and must not set colors of its own there, or they win
 
 | Theme | NvChad | VS Code theme (extension) |
 |---|---|---|
@@ -477,7 +485,7 @@ shell/v1/
     ├── keybinds/              keybinding cheatsheet
     ├── perf/                  performance monitor (services/SystemStats.qml, scripts/sysstats)
     ├── media/                 the music player on its own (Super + P)
-    ├── overview/              workspace overview with live previews (mod + Tab; services/Overview.qml)
+    ├── overview/              workspace overview with live previews (IPC only; services/Overview.qml)
     ├── videos/                video grid with folder chips
     ├── camera/                webcam preview, shutter and self-timer
     ├── player/                video window (QtMultimedia)
@@ -520,7 +528,7 @@ qs ipc call mpd        toggle|next|previous|status
 qs ipc call keybinds   toggle|open|close
 qs ipc call performance toggle|open|close
 qs ipc call media      toggle|open|close           # the music player on its own (Super + P)
-qs ipc call overview   next|prev|commit|cancel     # the workspace overview (mod + Tab)
+qs ipc call overview   next|prev|commit|cancel     # the workspace overview (no key; mod + Tab is snappy-switcher)
 qs ipc call videos     toggle|open|close
 qs ipc call camera     toggle|open|close
 qs ipc call bar        toggle|simple|island|status|panel
@@ -567,7 +575,7 @@ The same actions are registered as Hyprland global shortcuts named `quickshell:l
 
 | Path | Contents |
 |---|---|
-| `~/.cache/quickshell/theme/` | symlinks to the active theme's files |
+| `~/.cache/quickshell/theme/` | symlinks to the active theme's files, and `snappy.ini`, snappy-switcher's colors written from the active theme |
 | `~/.cache/quickshell/hyprlock-wallpaper.conf` | `$wallpaper = <path>`: the lock screen background, sourced by `hyprlock.conf` |
 | `themes/dynamic/` (in the repo, gitignored) | the Dynamic theme, generated from the wallpaper; its `colors.json` remembers the mode and style |
 | `~/.config/nvim/lua/themes/poteto-dynamic.lua` | link to the Dynamic theme's NvChad theme |

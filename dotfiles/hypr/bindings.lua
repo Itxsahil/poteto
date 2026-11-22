@@ -80,9 +80,9 @@ hl.bind(var_mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(var_mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Quick workspace navigation
--- The workspace overview: hold Alt, Tab through the workspaces, let go of Alt to go there
-hl.bind(var_mainMod .. " + TAB", hl.dsp.exec_cmd("qs ipc call overview next"))
-hl.bind(var_mainMod .. " + SHIFT + TAB", hl.dsp.exec_cmd("qs ipc call overview prev"))
+-- The window switcher (snappy-switcher): hold Alt, Tab through the windows, let go of Alt to go there
+hl.bind(var_mainMod .. " + TAB", hl.dsp.exec_cmd("snappy-switcher next --mod alt"))
+hl.bind(var_mainMod .. " + SHIFT + TAB", hl.dsp.exec_cmd("snappy-switcher prev --mod alt"))
 
 -- -----------------------------------------------------------------------------
 -- WINDOW GROUPING
@@ -97,7 +97,7 @@ hl.bind("SUPER + L", hl.dsp.window.move({ into_group = "right" }))
 hl.bind("SUPER + K", hl.dsp.window.move({ into_group = "up" }))
 hl.bind("SUPER + J", hl.dsp.window.move({ into_group = "down" }))
 
--- Super, because Alt + Tab cycles workspaces
+-- Super, because Alt + Tab switches windows
 -- Navigate within group
 hl.bind("SUPER + TAB", hl.dsp.group.next())
 hl.bind("SUPER + SHIFT + TAB", hl.dsp.group.prev())

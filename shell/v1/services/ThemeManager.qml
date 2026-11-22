@@ -174,6 +174,19 @@ Singleton {
             link "$theme/hyprland/colors.lua"    "$links/hyprland.lua"
             link "$theme/rmpc/theme.ron"         "$links/rmpc.ron"
 
+            # snappy-switcher (Alt + Tab) has no per-theme file: its colors are written from
+            # colors.json, and ~/.config/snappy-switcher/themes/poteto.ini links to them
+            if command -v snappy-switcher >/dev/null; then
+                snappy="\${XDG_CONFIG_HOME:-$HOME/.config}/snappy-switcher/themes"
+                "$(dirname "$generator")/snappy-theme" "$theme/quickshell/colors.json" "$links/snappy.ini" || true
+                # Optional: a failure here must not fail the theme switch. A real file the user
+                # put there is left alone
+                if mkdir -p "$snappy" && { [ ! -e "$snappy/poteto.ini" ] || [ -L "$snappy/poteto.ini" ]; }; then
+                    ln -sfn "$links/snappy.ini" "$snappy/poteto.ini" || true
+                fi
+                snappy-switcher --reload-config >/dev/null 2>&1 || true
+            fi
+
             pkill -USR1 -x kitty || true
             hyprctl reload >/dev/null 2>&1 || true
             if [ -e "$links/rmpc.ron" ] && command -v rmpc >/dev/null; then

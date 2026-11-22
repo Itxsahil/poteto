@@ -7,10 +7,10 @@ import qs.config
 import qs.components
 import qs.services
 
-// The workspace overview (Alt + Tab), on the focused screen: a dimmed screen with a card per
-// workspace, each the wallpaper with its windows drawn live where they sit (services/Overview.qml
-// says which and which one is selected). Hold Alt and press Tab to move on, Shift + Tab to go
-// back, arrows too; let go of Alt, press Enter or click a card to go there; Esc or a click
+// The workspace overview (no key; Alt + Tab is snappy-switcher), on the focused screen: a dimmed
+// screen with a card per workspace, each the wallpaper with its windows drawn live where they sit
+// (services/Overview.qml says which and which one is selected). Tab moves on, Shift + Tab goes
+// back, arrows too; Enter, letting go of Alt or a click on a card goes there; Esc or a click
 // outside the cards stays where you are.
 PanelWindow {
     id: root

@@ -60,8 +60,8 @@ Scope {
     // Referenced here so the polkit agent registers at startup, not on first use.
     readonly property bool polkitAgent: Polkit.registered
 
-    // qs ipc call overview next|prev|commit|cancel (Alt + Tab, Alt + Shift + Tab): the workspace
-    // overview, opened by next or prev and moved through by them while open
+    // qs ipc call overview next|prev|commit|cancel (no key; Alt + Tab is snappy-switcher): the
+    // workspace overview, opened by next or prev and moved through by them while open
     IpcHandler {
         target: "overview"
         function next(): void { Overview.next(); }
