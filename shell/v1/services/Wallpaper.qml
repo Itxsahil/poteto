@@ -9,13 +9,13 @@ Singleton {
 
     readonly property string home: Quickshell.env("HOME")
     property list<string> folders: [
-        home + "/Pictures/wallpapers",
-        home + "/Pictures/Wallpaper",
-        home + "/Pictures/15-12-24-wallpaper",
-        home + "/Pictures/ashtetic-wp",
-        home + "/Pictures/anime-pic",
-        home + "/Pictures/fate-stay-night wallpapers",
-        home + "/Pictures/wuwa",
+        home + "/Pictures/wallpapers/mixed",
+        home + "/Pictures/wallpapers/ai-art",
+        home + "/Pictures/wallpapers/wallpaperflare",
+        home + "/Pictures/wallpapers/aesthetic",
+        home + "/Pictures/wallpapers/anime",
+        home + "/Pictures/wallpapers/fate",
+        home + "/Pictures/wallpapers/wuwa",
         home + "/copyrice/larp/themes"
     ]
     readonly property string thumbDir: home + "/.cache/quickshell/wallpaper-thumbs"
