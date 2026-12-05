@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Reverse: 1999 - II
+Description=Reverse 1999 Qylock Theme
+Author=Darkkal44
+Type=sddm-theme
+License=GPL-3.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

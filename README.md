@@ -380,7 +380,8 @@ login/
 │   ├── poteto-login-theme      helper, installed root-owned to /usr/local/bin
 │   └── dev.poteto.login-theme.policy   polkit action: admin password, every time
 ├── rover-in-rain/              a theme: metadata.desktop, Main.qml, bg.mp4, ...
-└── cloth-tiearing-anime/
+├── cloth-tiearing-anime/
+└── reverse-1999-ii/            from qylock by Darkkal44 (GPL-3.0)
 ```
 
 **How it works.** SDDM is configured once to always load `/usr/share/sddm/themes/poteto`
