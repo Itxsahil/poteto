@@ -92,6 +92,8 @@ The repo is grouped by role. Moving a top-level folder breaks symlinks in `$HOME
   `dotfiles/hypr/bindings.lua` live, so keep its `hl.bind(...)` style parseable.
 - Workspace and window actions are Lua dispatches (`hl.dsp.*`), not classic `hyprctl dispatch` strings.
 - The shell must be started as plain `quickshell`; `qs ipc` only reaches that instance.
+- A new singleton file in `services/` may not register on hot reload: its users then log
+  `ReferenceError: <Name> is not defined`. Restart Quickshell (`qs kill`, then `quickshell`).
 - Quickshell owns `org.freedesktop.Notifications` and the polkit agent — don't add code that
   assumes dunst/mako or another agent.
 - The login-theme helper runs as root via `pkexec`: keep its input validation strict (theme name
