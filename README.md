@@ -51,6 +51,7 @@ poteto/
 | **Video player** | Qt Multimedia (FFmpeg) in its own window: seek bar, volume, speed, loop (off / one / all), subtitle tracks, the folder as playlist, `O` or the mpv button hands the file to mpv |
 | **Camera** | Webcam in the island: live mirrored preview, shutter, 3s / 10s self-timer, photos to `~/Pictures/Camera`, thumbnail of the last shot; the camera is only powered while the view is open |
 | **Emoji picker** | 1,900 emoji (Unicode 17) in 9 categories plus recently used, search by name, Enter to copy |
+| **Secrets** (`mod + Shift + P`) | Your API keys and passwords in one `KEY=value` file, with search by key, group or value. Enter copies (masked on screen, kept out of clipboard history, cleared after 45 s); typing `KEY=value` adds or updates one (see [Secrets](#secrets)) |
 | **Clipboard** | cliphist history with text and image previews, search, filters, delete |
 | **Wallpapers** | Thumbnail grid of your wallpaper folders, applied with awww |
 | **Themes** | Sixteen hand-made color schemes plus **Dynamic**, generated from the wallpaper (Material You through matugen), picked from a scrolling row of palette cards that preview on the whole shell as you browse. They restyle Quickshell, Hyprland borders, kitty, NvChad, VS Code, rmpc, hyprlock and (when supplied) the wallpaper; colors fade instead of jumping |
@@ -76,6 +77,7 @@ poteto/
 | `mod + T` | Theme switcher |
 | `mod + Shift + T` | Login screen (SDDM) theme switcher |
 | `mod + Shift + W` | Login screen background video |
+| `mod + Shift + P` | Secrets: search, copy, add |
 | `mod + Shift + V` | Videos |
 | `mod + Shift + C` | Camera |
 | `mod + /` | Keybinding cheatsheet |
@@ -430,6 +432,40 @@ sddm-greeter-qt6 --test-mode --theme login/<name>
 
 ---
 
+## Secrets
+
+API keys, tokens and passwords live in one plain text file, `~/.config/poteto/secrets.env`, readable
+only by you (mode 600). It is an ordinary `.env` file, so you can also edit it by hand or `source` it:
+
+```sh
+# comments start with #
+## api                        ← a "## " line starts a group
+OPENAI_API_KEY=sk-...
+RESEND_API_KEY=re_...
+
+## work
+DB_PASSWORD=hunter2
+```
+
+`mod + Shift + P` opens the picker:
+
+| | |
+|---|---|
+| type | search by key, group or value; letters in order also match (`oak` finds `OPENAI_API_KEY`) |
+| `Enter` | copy the value |
+| `Shift + Enter` | copy `KEY=value` |
+| `Tab` / right click | show the whole value (values are masked: `sk-p••••••b1c2`) |
+| type `KEY=value`, `Enter` | add it, or update it if the key exists |
+| type `api/KEY=value`, `Enter` | add it under the `api` group (made if it is new) |
+| `Del`, `Del` | delete the selected key |
+| `Ctrl + E` | open the file in your editor at that line |
+
+Copied values are marked sensitive, so cliphist doesn't keep them, and are cleared from the clipboard
+after 45 seconds unless you copied something else since (`SECRET_CLEAR_AFTER` changes it). The file
+is not encrypted: anyone who can read your home folder can read it.
+
+---
+
 ## Project structure
 
 ```
@@ -445,6 +481,7 @@ shell/v1/
 │   ├── Brightness.qml         brightnessctl + udev backlight events
 │   ├── Cava.qml               cava on the MPD fifo, only while MPD is playing
 │   ├── Emoji.qml              emoji search and recently used (~/.cache/quickshell/emoji-recent.json)
+│   ├── Secrets.qml            the secrets file (~/.config/poteto/secrets.env): read, add, update, remove
 │   ├── Keybinds.qml           cheatsheet parsed from dotfiles/hypr/bindings.lua
 │   ├── Layout.qml             island or simple bar, remembered between restarts
 │   ├── LoginTheme.qml         SDDM themes from ../../login, switched through pkexec
@@ -483,6 +520,7 @@ shell/v1/
     ├── launcher/  clipboard/  emoji/  wallpaper/  themes/  power/
     ├── logintheme/            login screen (SDDM) theme switcher
     ├── loginvideo/            login screen background video picker
+    ├── secrets/               secrets picker
     ├── keybinds/              keybinding cheatsheet
     ├── perf/                  performance monitor (services/SystemStats.qml, scripts/sysstats)
     ├── media/                 the music player on its own (Super + P)
@@ -522,6 +560,7 @@ qs ipc call theme      dynamic <dark|light|auto|""> <scheme|"">   # rebuild from
 qs ipc call logintheme toggle|open|close|list|current
 qs ipc call logintheme apply rover-in-rain
 qs ipc call loginvideo toggle|open|close|current
+qs ipc call secrets    toggle|open|close|list
 qs ipc call screenshot region|window|screen|cancel
 qs ipc call notifications toggleDnd|dnd|clear|count|unread
 qs ipc call session    toggle|open|close|lock
@@ -587,6 +626,7 @@ The same actions are registered as Hyprland global shortcuts named `quickshell:l
 | `~/.cache/quickshell/border` | `on` / `off` for the focused window's border (`mod + B`) |
 | `~/.config/poteto/shell.json` | settings, written by the settings drawer and the shell: `style` (`pill` / `bar`, `mod + Shift + B`), `quiet` (Do Not Disturb), `nightLight`, `nightTemperature`, `showWorkspaces`, `showMusic`, `batteryLow`, `batteryCritical`. Read and written only by `config/Settings.qml`. The older `~/.cache/quickshell/layout` is carried over once and removed |
 | `~/.cache/quickshell/hypr-layout` | `dwindle` / `scrolling`, Hyprland's window layout (`mod + S`) |
+| `~/.config/poteto/secrets.env` | your secrets, `KEY=value` (mode 600), written by the secrets picker. **Not** rebuilt: back it up, don't delete it |
 | `$XDG_RUNTIME_DIR/qs-cliphist/` | decoded clipboard images (private: folder 0700, files 0600, cleared at logout) |
 
 All of them can be deleted safely; they are rebuilt on demand, and `border` falls back to `on`.

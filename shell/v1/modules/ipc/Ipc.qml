@@ -212,6 +212,14 @@ Scope {
     }
 
     IpcHandler {
+        target: "secrets"
+        function toggle(): void { ShellState.toggle("secrets"); }
+        function open(): void { ShellState.open("secrets"); }
+        function close(): void { ShellState.close("secrets"); }
+        function list(): string { return Secrets.entries.map(e => e.key).join("\n"); }
+    }
+
+    IpcHandler {
         target: "mpd"
         function toggle(): void { Mpd.toggle(); }
         function next(): void { Mpd.next(); }
@@ -276,6 +284,12 @@ Scope {
         name: "emoji"
         description: "Toggle emoji picker"
         onPressed: ShellState.toggle("emoji")
+    }
+
+    GlobalShortcut {
+        name: "secrets"
+        description: "Toggle the secrets picker"
+        onPressed: ShellState.toggle("secrets")
     }
 
     GlobalShortcut {

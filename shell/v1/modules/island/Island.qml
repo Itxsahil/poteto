@@ -13,6 +13,7 @@ import qs.modules.wallpaper
 import qs.modules.themes
 import qs.modules.power
 import qs.modules.emoji
+import qs.modules.secrets
 import qs.modules.recorder
 import qs.modules.logintheme
 import qs.modules.loginvideo
@@ -212,6 +213,7 @@ PanelWindow {
             : view === "themes" ? themeView
             : view === "power" ? powerView
             : view === "emoji" ? emojiView
+            : view === "secrets" ? secretsView
             : view === "recordname" ? recordNameView
             : view === "videos" ? videosView
             : view === "camera" ? cameraView
@@ -407,6 +409,18 @@ PanelWindow {
             visible: opacity > 0
             Behavior on opacity { Anim {} }
             onCloseRequested: ShellState.close()
+        }
+
+        SecretsView {
+            id: secretsView
+            anchors.top: parent.top
+            anchors.topMargin: 12
+            anchors.horizontalCenter: parent.horizontalCenter
+            active: pill.view === "secrets"
+            opacity: active ? 1 : 0
+            visible: opacity > 0
+            Behavior on opacity { Anim {} }
+            onCloseRequested: ShellState.close("secrets")
         }
 
         PowerView {

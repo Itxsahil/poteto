@@ -232,6 +232,9 @@ hl.bind(var_mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("qs ipc call logintheme t
 -- Login screen background video
 hl.bind(var_mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("qs ipc call loginvideo toggle"))
 
+-- Secrets and API keys (pass): search, copy, add
+hl.bind(var_mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("qs ipc call secrets toggle"))
+
 -- -----------------------------------------------------------------------------
 -- MISCELLANEOUS
 -- -----------------------------------------------------------------------------
